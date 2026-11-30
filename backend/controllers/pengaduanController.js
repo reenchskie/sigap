@@ -1,3 +1,25 @@
+const cloudinary = require("../config/cloudinary");
+
+const uploadFoto = (buffer) => {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: "sigap/pengaduan",
+                resource_type: "image"
+            },
+            (error, result) => {
+                if (error) {
+                    return reject(error);
+                }
+
+                resolve(result.secure_url);
+            }
+        );
+
+        stream.end(buffer);
+    });
+};
+
 const db = require("../config/database");
 
 const buatKodePelacakan = () => {
@@ -116,7 +138,9 @@ const getPengaduanById = async (req, res) => {
 const createPengaduan = async (req, res) => {
     try {
         const { judul, isi, lokasi } = req.body;
-        const foto = req.file ? `uploads/pengaduan/${req.file.filename}` : null;
+        const foto = req.file
+            ? await uploadFoto(req.file.buffer)
+            : null;
 
         if (
             typeof judul !== "string" ||

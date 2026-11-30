@@ -1,19 +1,6 @@
-
 const multer = require("multer");
-const path = require("path");
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, "uploads/pengaduan/");
-    },
-
-    filename: function (req, file, cb) {
-        const namaUnik = Date.now() + "-" + Math.round(Math.random() * 1E9);
-        const ekstensi = path.extname(file.originalname).toLowerCase();
-
-        cb(null, namaUnik + ekstensi);
-    }
-});
+const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
     const tipeDiizinkan = [
