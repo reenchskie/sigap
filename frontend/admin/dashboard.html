@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | SIGAP</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>SIGAP</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="menu-item active">
+                    Dashboard
+                </a>
+
+                <a href="#pengaduan" class="menu-item">
+                    Data Pengaduan
+                </a>
+
+                <a href="#profil" class="menu-item">
+                    Profil Admin
+                </a>
+            </nav>
+
+            <button id="tombol-logout" class="logout-button">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di panel admin SIGAP.</p>
+                </div>
+
+                <div class="admin-info">
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section class="statistik">
+                <article class="stat-card">
+                    <p>Total Pengaduan</p>
+                    <h2 id="total-pengaduan">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Menunggu</p>
+                    <h2 id="pengaduan-menunggu">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Diproses</p>
+                    <h2 id="pengaduan-diproses">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Selesai</p>
+                    <h2 id="pengaduan-selesai">0</h2>
+                </article>
+            </section>
+
+            <section class="pengaduan-section" id="pengaduan">
+                <div class="section-header">
+                    <div>
+                        <h2>Data Pengaduan</h2>
+                        <p>Daftar pengaduan masyarakat yang masuk.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="cari-pengaduan"
+                        placeholder="Cari pengaduan..."
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode Pelacakan</th>
+                                <th>Judul</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="daftar-pengaduan">
+                            <tr>
+                                <td colspan="5">
+                                    Data pengaduan akan ditampilkan di sini.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    
+    <div id="modal-detail" class="modal" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Detail Pengaduan</h2>
+                    <p>Informasi lengkap laporan masyarakat</p>
+                </div>
+                <button type="button" id="tutup-modal" class="tombol-tutup" aria-label="Tutup">&times;</button>
+            </div>
+
+            <div id="isi-detail" class="isi-detail"></div>
+
+            <hr>
+
+            <section class="form-tanggapan">
+                <h3>Tanggapan Petugas</h3>
+                <p>Tulis tanggapan untuk pengaduan yang sedang dibuka.</p>
+
+                <form id="form-tanggapan">
+                    <label for="isi-tanggapan">Isi Tanggapan</label>
+
+                    <textarea
+                        id="isi-tanggapan"
+                        name="isi"
+                        rows="4"
+                        placeholder="Tuliskan tanggapan petugas..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="tombol-kirim-tanggapan">
+                        Kirim Tanggapan
+                    </button>
+                </form>
+
+                <p id="pesan-tanggapan" role="status"></p>
+            </section>
+
+            <div class="modal-footer">
+                <button type="button" id="tombol-tutup-detail" class="tombol-tutup-detail">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

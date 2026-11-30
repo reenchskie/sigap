@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <img src="logo-sigap.png" alt="logo Sigap">
+                </span>
+                <span><span class="logo-highlight">Sigap</span></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#layanan" class="nav-link">Layanan</a>
+                <a href="#lacak" class="nav-link">Lacak Pengaduan</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="admin/login.html" class="btn btn-outline" id="tombol-masuk">
+                    Masuk
+                </a>
+
+                <span id="nama-pengguna-navbar" hidden></span>
+
+
+                <a href="#buat-pengaduan" class="btn btn-primary">
+                    Buat Pengaduan
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="beranda">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="hero-label">
+                        Layanan Aspirasi dan Pengaduan Masyarakat
+                    </span>
+
+                    <h1>
+                        Suara Kamu,<br>
+                        <span>Perubahan Kita.</span>
+                    </h1>
+
+                    <p>
+                        Sampaikan keluhan, laporan, atau aspirasi kamu
+                        untuk lingkungan yang lebih baik. Kami siap
+                        mendengarkan dan membantu menindaklanjutinya.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#buat-pengaduan" class="btn btn-primary">
+                            Buat Pengaduan
+                        </a>
+
+                        <a href="#lacak" class="btn btn-outline">
+                            Lacak Laporan
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="note-dot"></span>
+                        Laporkan masalah dengan mudah dan transparan.
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-icon">
+                            <span class="announcement-icon">!</span>
+                        </div>
+                        <h3>Aspirasi Kamu Berarti</h3>
+                        <p>
+                            Setiap laporan menjadi langkah awal
+                            untuk perubahan yang lebih baik.
+                        </p>
+
+                        <div class="hero-card-footer">
+                            <span class="status-dot"></span>
+                            Layanan pengaduan masyarakat
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="services section" id="layanan">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">LAYANAN KAMI</span>
+                    <h2>Sampaikan Pengaduanmu</h2>
+                    <p>
+                        Gunakan layanan berikut sesuai dengan kebutuhanmu.
+                    </p>
+                </div>
+
+                <div class="service-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <span class="service-symbol">+</span>
+                        </div>
+                        <h3>Buat Pengaduan</h3>
+                        <p>
+                            Sampaikan keluhan atau laporan mengenai
+                            permasalahan di lingkunganmu.
+                        </p>
+                        <a href="#buat-pengaduan" class="service-link">
+                            Buat laporan →
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <span class="service-symbol">?</span>
+                        </div>
+                        <h3>Lacak Pengaduan</h3>
+                        <p>
+                            Periksa status laporan dan baca tanggapan
+                            petugas menggunakan kode pelacakan.
+                        </p>
+                        <a href="#lacak" class="service-link">
+                            Lacak laporan →
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">👤</div>
+                        <h3>Akun Masyarakat</h3>
+                        <p>
+                            Buat akun untuk mengakses dan mengelola
+                            laporan pengaduan milikmu.
+                        </p>
+                        <a href="register.html" class="service-link">
+                            Daftar akun →
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="report-section section" id="buat-pengaduan">
+            <div class="container report-layout">
+
+                <div class="report-info">
+                    <span class="section-label">BUAT LAPORAN</span>
+                    <h2>Ada masalah yang perlu disampaikan?</h2>
+                    <p>
+                        Bantu kami memahami permasalahan yang terjadi.
+                        Isi laporan dengan jelas agar dapat ditindaklanjuti.
+                    </p>
+
+                    <ul class="report-benefits">
+                        <li>✓ Pengaduan mudah dan praktis</li>
+                        <li>✓ Bisa melapor tanpa membuat akun</li>
+                        <li>✓ Pantau perkembangan laporan</li>
+                    </ul>
+                </div>
+
+                <div class="report-form-card">
+                    <h3>Formulir Pengaduan</h3>
+                    <p class="form-description">
+                        Lengkapi informasi laporan di bawah ini.
+                    </p>
+
+                    <form id="form-pengaduan">
+
+                        <div class="form-group">
+                            <label for="judul">Judul Pengaduan</label>
+                            <input
+                                type="text"
+                                id="judul"
+                                name="judul"
+                                placeholder="Contoh: Jalan rusak di dekat kampus"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="isi">Isi Pengaduan</label>
+                            <textarea
+                                id="isi"
+                                name="isi"
+                                rows="5"
+                                placeholder="Jelaskan permasalahan yang terjadi..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lokasi">Lokasi Kejadian</label>
+                            <input
+                                type="text"
+                                id="lokasi"
+                                name="lokasi"
+                                placeholder="Contoh: Jalan Sudirman"
+                                maxlength="255"
+                            >
+                        </div>
+
+                        
+                        <div class="form-group">
+                            <label for="foto">Foto Bukti Pengaduan</label>
+                            <input
+                                type="file"
+                                id="foto"
+                                name="foto"
+                                accept="image/jpeg, image/png, image/webp"
+                            >
+                            <small>Format JPG, PNG, atau WEBP.</small>
+                        </div>
+                        
+                        <div id="pratinjau-foto" class="pratinjau-foto" hidden>
+                            <img id="gambar-pratinjau" src="" alt="Pratinjau foto pengaduan">
+                            <button type="button" id="hapus-foto">Hapus Foto</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Kirim Pengaduan
+                        </button>
+
+                        <p id="pesan-pengaduan" class="form-message"
+                            role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tracking-section section" id="lacak">
+            <div class="container tracking-container">
+
+                <div class="section-heading">
+                    <span class="section-label">PELACAKAN LAPORAN</span>
+                    <h2>Bagaimana Status Pengaduanmu?</h2>
+                    <p>
+                        Masukkan kode pelacakan untuk mengetahui
+                        perkembangan laporan yang telah kamu kirim.
+                    </p>
+                </div>
+
+                <form id="form-lacak" class="tracking-form">
+                    <label for="kode-pelacakan">Kode Pelacakan</label>
+
+                    <div class="tracking-input-group">
+                        <input
+                            type="text"
+                            id="kode-pelacakan"
+                            name="kode"
+                            placeholder="Contoh: ADU-ZGZUC2ECSG"
+                            maxlength="20"
+                            required
+                        >
+
+                        <button type="submit" class="btn btn-primary">
+                            Lacak
+                        </button>
+                    </div>
+
+                    <p id="pesan-lacak" class="form-message"
+                        role="status" aria-live="polite"></p>
+                </form>
+
+                <div id="hasil-lacak" class="tracking-result" hidden>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <a href="index.html" class="logo footer-logo">
+                    <span class="logo-icon">
+                        <img src="logo-sigap.png" alt="logo Sigap">
+                    </span>
+                    <span><span class="logo-highlight">Sigap</span></span>
+                </a>
+
+                <p>
+                    Bersama membangun lingkungan yang lebih baik
+                    melalui aspirasi dan pengaduan.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    <span id="tahun"></span>
+                    Pengaduan Masyarakat. Semua hak dilindungi.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengaduan - SIGAP</title>
+    <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="dashboard.html" class="logo">SIGAP</a>
+        <a href="dashboard.html" class="back-link">
+            Kembali ke Dashboard
+        </a>
+    </header>
+
+    <main class="container">
+        <h1>Detail Pengaduan</h1>
+        <p class="subtitle">
+            Informasi lengkap mengenai pengaduan yang kamu kirim.
+        </p>
+
+        <div id="pesan-detail" class="message" role="status"></div>
+
+        <section id="konten-detail" class="detail-card" hidden>
+            <div class="detail-header">
+                <h2 id="detail-judul"></h2>
+                <span id="detail-status" class="status"></span>
+            </div>
+
+            <div class="detail-info">
+                <div class="info-item">
+                    <span class="label">Kode Pengaduan</span>
+                    <p id="detail-kode">-</p>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Tanggal Pengaduan</span>
+                    <p id="detail-tanggal">-</p>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Lokasi</span>
+                    <p id="detail-lokasi">-</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h3>Isi Pengaduan</h3>
+                <p id="detail-isi"></p>
+            </div>
+
+            <div id="bagian-foto" class="detail-section" hidden>
+                <h3>Foto Pengaduan</h3>
+                <img id="detail-foto" alt="Foto pengaduan">
+            </div>
+        </section>
+    </main>
+
+    <script src="detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Masyarakat - SIGAP</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">SIGAP</a>
+
+        <div class="nav-actions">
+            <span id="nama-pengguna">Masyarakat</span>
+            <button id="tombol-logout" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h1>Dashboard Masyarakat</h1>
+            <p>Selamat datang, <strong id="nama-sapaan">Masyarakat</strong>!</p>
+            <p>Pantau pengaduan yang telah kamu sampaikan.</p>
+        </section>
+
+        <section class="actions">
+            <div>
+                <h2>Pengaduan Saya</h2>
+                <p>Daftar pengaduan yang terhubung dengan akunmu.</p>
+            </div>
+
+            <a href="../index.html#buat-pengaduan" class="btn-primary">
+                Buat Pengaduan
+            </a>
+        </section>
+
+        <p id="pesan-dashboard" class="message" role="status" aria-live="polite"></p>
+
+        <section id="daftar-pengaduan" class="report-list">
+            <p class="loading">Memuat pengaduan...</p>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.login-card h1 {
+    color: #2563eb;
+    font-size: 36px;
+    margin-bottom: 24px;
+}
+
+.login-card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: #64748b;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 14px;
+    transition: 0.2s ease;
+}
+
+.btn-admin {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-admin:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-masyarakat {
+    background: #ffffff;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.btn-masyarakat:hover {
+    background: #eff6ff;
+    transform: translateY(-2px);
+}
+
+.register-link {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 24px;
+    padding-top: 24px;
+    font-size: 14px;
+}
+
+.register-link p {
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.register-link a,
+.back-link {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.register-link a {
+    font-weight: bold;
+}
+
+.register-link a:hover,
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 32px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+    }
+
+    .login-card h2 {
+        font-size: 21px;
+    }
+}
