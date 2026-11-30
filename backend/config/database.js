@@ -3,6 +3,15 @@ const fs = require("fs");
 const path = require("path");
 require("dotenv").config();
 
+// Membaca sertifikat dari Environment Variable jika tersedia.
+// Jika tidak, gunakan file CA lokal.
+const ca = process.env.DB_SSL_CA_BASE64
+    ? Buffer.from(process.env.DB_SSL_CA_BASE64, "base64").toString("utf8")
+    : fs.readFileSync(
+        path.resolve(__dirname, "..", process.env.DB_SSL_CA),
+        "utf8"
+    );
+
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -10,12 +19,8 @@ const db = mysql.createPool({
     database: process.env.DB_NAME,
     port: Number(process.env.DB_PORT),
 
-    // Mengaktifkan koneksi TLS
     ssl: {
-        minVersion: "TLSv1.2",
-        ca: fs.readFileSync(
-            path.resolve(__dirname, "..", process.env.DB_SSL_CA)
-        )
+        ca: ca
     },
 
     waitForConnections: true,
