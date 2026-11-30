@@ -2,7 +2,6 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
 
 const db = require("./config/database");
 const pengaduanRoutes = require("./routes/pengaduan");
@@ -13,28 +12,21 @@ const tanggapanRoutes = require("./routes/tanggapan");
 
 const app = express();
 
-// Konfigurasi frontend
-app.use(express.static(path.join(__dirname, "../frontend")));
-
-// Konfigurasi middleware
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Konfigurasi folder upload
-app.use(
-    "/uploads",
-    express.static(path.join(__dirname, "uploads"))
-);
+// Status API
+app.get("/", (req, res) => {
+    res.json({
+        message: "API Sigap berhasil berjalan!"
+    });
+});
 
 // Routes
 app.use("/api/tanggapan", tanggapanRoutes);
 app.use("/api/auth", authRouter);
 app.use("/api/pengaduan", pengaduanRoutes);
-
-// Halaman utama
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/index.html"));
-});
 
 // Test koneksi database
 app.get("/test-db", async (req, res) => {
@@ -79,9 +71,14 @@ app.get(
     }
 );
 
-// Menjalankan server
-const PORT = process.env.PORT || 3000;
+// Menjalankan server saat dijalankan secara lokal
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server berjalan di port ${PORT}`);
-});
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server berjalan di port ${PORT}`);
+    });
+}
+
+// Export aplikasi untuk Vercel
+module.exports = app;
