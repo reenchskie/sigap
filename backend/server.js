@@ -2,33 +2,68 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const db = require("./config/database");
+
 const pengaduanRoutes = require("./routes/pengaduan");
 const authRouter = require("./routes/auth");
+const tanggapanRoutes = require("./routes/tanggapan");
+
 const authMiddleware = require("./middleware/authMiddleware");
 const roleMiddleware = require("./middleware/roleMiddleware");
-const tanggapanRoutes = require("./routes/tanggapan");
 
 const app = express();
 
-// Middleware
+// ===================================
+// KONFIGURASI FRONTEND
+// ===================================
+
+const frontendPath = path.join(__dirname, "../frontend");
+
+// Menampilkan file HTML, CSS, JavaScript, dan gambar frontend
+app.use(express.static(frontendPath));
+
+// Menampilkan foto yang tersimpan di folder uploads
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// ===================================
+// MIDDLEWARE
+// ===================================
+
 app.use(cors());
 app.use(express.json());
 
-// Status API
+// ===================================
+// HALAMAN UTAMA
+// ===================================
+
 app.get("/", (req, res) => {
+    res.sendFile(path.join(frontendPath, "index.html"));
+});
+
+// ===================================
+// STATUS API
+// ===================================
+
+app.get("/api/status", (req, res) => {
     res.json({
         message: "API Sigap berhasil berjalan!"
     });
 });
 
-// Routes
+// ===================================
+// ROUTES
+// ===================================
+
 app.use("/api/tanggapan", tanggapanRoutes);
 app.use("/api/auth", authRouter);
 app.use("/api/pengaduan", pengaduanRoutes);
 
-// Test koneksi database
+// ===================================
+// TEST KONEKSI DATABASE
+// ===================================
+
 app.get("/test-db", async (req, res) => {
     try {
         const [rows] = await db.query("SELECT 1 AS hasil");
@@ -38,7 +73,7 @@ app.get("/test-db", async (req, res) => {
             data: rows
         });
     } catch (error) {
-        console.error(error);
+        console.error("Database error:", error);
 
         res.status(500).json({
             message: "database gagal terhubung"
@@ -46,7 +81,10 @@ app.get("/test-db", async (req, res) => {
     }
 });
 
-// Verifikasi profil
+// ===================================
+// VERIFIKASI PROFIL PENGGUNA
+// ===================================
+
 app.get(
     "/api/auth/profile",
     authMiddleware,
@@ -58,7 +96,10 @@ app.get(
     }
 );
 
-// Test akses admin
+// ===================================
+// TEST AKSES ADMIN
+// ===================================
+
 app.get(
     "/api/test-admin",
     authMiddleware,
@@ -71,7 +112,13 @@ app.get(
     }
 );
 
-// Menjalankan server saat dijalankan secara lokal
+// ===================================
+// MENJALANKAN SERVER
+// ===================================
+
+// Digunakan ketika dijalankan secara lokal.
+// Pada Vercel, aplikasi diekspor sebagai module.
+
 if (require.main === module) {
     const PORT = process.env.PORT || 3000;
 
@@ -80,5 +127,4 @@ if (require.main === module) {
     });
 }
 
-// Export aplikasi untuk Vercel
 module.exports = app;
