@@ -183,7 +183,7 @@ formLacak.addEventListener("submit", async function (event) {
 
     try {
         const response = await fetch(
-            `http://localhost:3000/api/pengaduan/lacak/${encodeURIComponent(kode)}`
+            `/api/pengaduan/lacak/${encodeURIComponent(kode)}`
         );
 
         const data = await response.json();
