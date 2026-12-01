@@ -362,7 +362,7 @@ tombolLogout.addEventListener("click", function () {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    window.location.href = "login.html";
+    window.location.replace("../index.html");
 });
 
 ambilPengaduan();
